@@ -1,147 +1,108 @@
-# 🏥 Hospital Readmission Analytics Pipeline
 
-This project designs an **end-to-end data engineering + analytics pipeline** to study hospital readmissions.  
-It ingests raw patient data into Snowflake, transforms it into a clean star schema with dbt, orchestrates with Airflow, and powers BI dashboards to identify readmission risk factors.
+# 🏥 Introduction
+
+This repository presents a complete **data engineering and analytics workflow** focused on understanding hospital readmissions.
+The project loads raw patient encounter data into Snowflake, transforms it with dbt into a structured analytical model, automates updates through Airflow, and delivers insights via Power BI dashboards to uncover factors influencing readmission rates.
+
+---
+
+## 🧾 Justifications
+
+Relevance
+
+This dataset is socially, economically, and clinically significant because hospital readmissions place substantial pressure on healthcare systems. They increase operational costs, reduce the efficiency of medical services, and often indicate gaps in treatment continuity or follow-up care. Understanding the underlying patterns within readmission data enables institutions to improve decision-making, optimize resource allocation, and enhance patient care strategies.
+
+Problem
+
+The primary issue that can be addressed by analyzing this dataset is the lack of visibility into the factors driving frequent readmissions. Without structured analysis, hospitals struggle to pinpoint risk patterns related to diagnoses, demographics, treatment quality, or discharge procedures. By transforming and examining the data, it becomes possible to identify the root causes of unnecessary readmissions and propose actions that reduce preventable returns.
+
+Beneficiaries
+
+The insights derived from this analysis benefit a wide range of stakeholders, including hospitals, medical staff, administrators, and public health agencies who rely on accurate data to guide operational improvements. Patients and communities also benefit directly through more effective interventions, better monitoring of high-risk groups, and improved continuity of care, ultimately contributing to healthier outcomes and reduced system strain.
 
 ---
 
 ## 🔎 Executive Summary
 
-Hospital readmissions are a critical challenge for healthcare providers, driving up costs and impacting patient outcomes.  
-This project builds a **modern data pipeline** that ingests raw hospital visit records into Snowflake, transforms them with dbt, automates refreshes with Airflow, and delivers **Power BI dashboards** for hospital leadership.  
+Hospital readmissions remain a major concern for health institutions due to the financial strain they cause and their impact on patient well-being.
+This project implements a **modern data architecture** that imports hospital visit data into Snowflake, cleans and restructures it using dbt, schedules updates with Airflow, and exposes key indicators through a **Power BI dashboard** for executive decision-making.
 
-On top of the pipeline, we developed predictive models to identify patients at high risk of 30-day readmission.  
-The solution combines **data engineering, analytics, and machine learning** in a single portfolio project, showing how modern data stack tools can deliver both **operational efficiency** and **business insights**.
+Additionally, the pipeline supports predictive modeling to estimate the likelihood of a patient returning within 30 days.
+By integrating **data engineering, analytics, and machine learning**, this project demonstrates how a unified data ecosystem can generate both operational improvements and strategic insights.
 
 ---
 
 ## 🎯 Goals
-- Automate ingestion → Snowflake  
-- Transform into clean star schema → dbt  
-- Orchestrate daily refresh → Airflow  
-- Visualize KPIs → Power BI  
-- Document & share results → GitHub  
+
+* Automate ingestion processes → Snowflake
+* Convert data into a structured analytical model → dbt
+* Schedule automated daily updates → Airflow
+* Build KPI dashboards → Power BI
+* Publish documentation and visuals → GitHub
 
 ---
 
 ## ⚙️ Tech Stack
-- **Storage & Processing:** Snowflake (RAW → STAGING → ANALYTICS)  
-- **Transformations:** dbt-core (Snowflake adapter)  
-- **Orchestration:** Apache Airflow (Astronomer)  
-- **BI / Dashboards:** Power BI  
-- **Scripting:** Python + Snowflake Connector  
-- **Version Control:** GitHub  
 
----
-
-## 🔗 Related Repositories
-- **dbt Models:** [Hospital_Readmission_dbt](https://github.com/srilekhatv/Hospital_Readmission_dbt)  
-- **Airflow Orchestration:** [Hospital_Readmission_AirflowOrchestration](https://github.com/srilekhatv/Hospital_Readmission_AirflowOrchestration)  
-
----
-
-## 🗄️ Snowflake Setup (Screenshots)
-
-**Database & Schemas**
-![Snowflake Database](diagrams/snowflake/snowflake_database.PNG)
-
-**RAW, STAGING, ANALYTICS**
-![Snowflake Schemas](diagrams/snowflake/sf_schema_tables.PNG)
-
-**Stage & File Format**
-![Snowflake Stage](diagrams/snowflake/snowflake_stage.PNG)
-
-**Analytics Layer**
-![Snowflake Analytics](diagrams/snowflake/snowflake_analytics.PNG)
-
----
-
-## 📊 dbt Transformations (Screenshots)
-
-**Lineage Graph**
-![dbt Lineage](diagrams/dbt/dbt_lineage.PNG)
-
-**Model Documentation**
-![dbt Docs](diagrams/dbt/dbt.PNG)
+* **Data Warehouse:** Snowflake (RAW → STAGING → ANALYTICS)
+* **Transformations:** dbt-core (Snowflake adapter)
+* **Automation:** Apache Airflow (Astronomer)
+* **Business Intelligence:** Power BI
+* **Scripting & Integration:** Python with the Snowflake Connector
+* **Version Control & Documentation:** GitHub
 
 ---
 
 ## 📈 Dashboard Preview
 
-**Power BI Executive Summary**
+### Power BI Overview
+
 ![Dashboard](dashboards/powerbi_dashboard.PNG)
 
-Key KPIs:
-- **Readmission Rate (30 Days):** 11% of encounters
-- **Average Length of Stay:** 4.4 days
-- **Total Encounters:** 102K
-- **Unique Patients:** 72K
+Key performance indicators include:
 
-Breakdowns visualized:
-- **Readmission Rate by Age Group:** highest in 20–30 years, lowest in 0–10 years
-- **Readmission Rate by Gender & Race:** comparison across Male, Female, and Unknown
-- **Encounter Distribution by Admission Type:**  
-  - Emergency (53.05%)  
-  - Elective (18.54%)  
-  - Urgent (18.16%)  
-  - Other categories (Unknown, Not Available, Not Mapped)  
+* **30-Day Readmission Rate:** ~11%
+* **Average Length of Stay:** 4.4 days
+* **Total Encounters:** ~102K
+* **Unique Patients:** ~72K
+
+Dashboard breakdowns show:
+
+* Readmissions by **age group**, where 20–30 has the highest rate and 0–10 the lowest
+* Comparison across **gender and race**
+* Encounter volume by **admission type** (Emergency, Elective, Urgent, and others)
 
 ---
 
 ## 📊 Predictive Modeling Summary
 
-In addition to pipeline engineering, we trained machine learning models on the transformed dataset (~102K encounters).  
-Our goal: predict whether a patient would be **readmitted within 30 days**.
+Beyond analytics, the project includes machine learning models trained on the engineered dataset.
 
-- **Baseline models** (Logistic Regression, Random Forest) were weak (AUC ~0.55).  
-- **Enriched dataset** with diagnoses, labs, and medications improved Logistic Regression to AUC ~0.67.  
-- **Best model:**  
-  - **XGBoost (reduced features, class weighting, hyperparameter tuning)**  
-  - **ROC-AUC ~0.687** on the test set  
-  - **Recall prioritized** over precision → aligned with healthcare need to flag as many at-risk patients as possible.  
-- **Explainability with SHAP & EBM** confirmed key drivers: discharge disposition, age group, diagnosis categories, number of medications.  
+Highlights:
 
-⚡ **Key takeaway:** While multiple boosting models (LightGBM, CatBoost) performed similarly, **tuned XGBoost offered the best balance of accuracy and clinical interpretability**.
+* Initial models (Logistic Regression, Random Forest) performed modestly with AUC ~0.55
+* Enriched features improved Logistic Regression to AUC ~0.67
+* **Top-performing model:** XGBoost, with feature reduction, class weighting, and hyperparameter tuning
+* Achieved **ROC-AUC ~0.687**, with a focus on recall for healthcare relevance
+* Explainability tools (SHAP, EBM) identified drivers such as age, discharge status, diagnoses, and medication counts
 
 ---
 
 ## 🚀 Results
 
-- **Data Pipeline:** Successfully ingested and processed ~102,000 hospital encounters into Snowflake.  
-- **Data Modeling:** Designed a robust **star schema** (`fact_visits`, `dim_patients`, `dim_diagnosis`, `dim_admission`) to power analytics.  
-- **Transformations:** dbt lineage graph and documentation provided full transparency and governance across 10+ models and 40+ tests.  
-- **Orchestration:** Automated daily refresh with Airflow DAGs ensured reproducibility and near real-time insights.  
-- **Predictive Modeling:**  
-  - Best model → **XGBoost (reduced features, weighted, hyperparameter tuned)**  
-  - Achieved **ROC-AUC ~0.687**, with recall prioritized to catch more high-risk patients.  
-- **Dashboards:** Delivered **Power BI executive dashboard** for hospital leadership, surfacing:  
-  - Readmission rates by diagnosis, age, and admission type  
-  - Average stay duration (readmitted vs non-readmitted)  
-  - Patient volume trends over time  
-  - Top diagnoses linked to frequent readmissions  
+* **Data ingestion:** Processed ~102K encounters into Snowflake
+* **Modeling:** Developed a star schema (`fact_visits`, `dim_patients`, `dim_diagnosis`, `dim_admission`)
+* **dbt:** Produced 10+ models with documentation and 40+ tests
+* **Orchestration:** Automated daily updates through Airflow
+* **Machine Learning:** XGBoost achieved the strongest balance of interpretability and accuracy
+* **Dashboards:** Delivered executive-level visuals highlighting:
 
-⚡ **Impact:** This pipeline demonstrates how modern data engineering + ML workflows can help hospitals **reduce readmission costs, improve patient care, and highlight data quality gaps**.
-
+  * Readmission patterns by demographic and clinical factors
+  * LOS differences between readmitted vs non-readmitted patients
+  * Encounter trends over time
+  * Diagnoses most associated with repeated admissions
 
 ---
 
-## 📌 Lessons Learned
-- **Snowflake Privileges:** Required schema ownership for dbt builds  
-- **dbt Tests:** Allowed WARNs for >5% Unknown categories  
-- **Airflow DAG:** Fixed execution_date bug, upgraded Snowflake provider  
-- **Modeling:** Chose XGBoost (tuned + weighted, reduced features) as the best model (~0.687 AUC)  
-- **Explainability:** SHAP + EBM explained drivers like discharge disposition, age, and diagnoses  
-- **Data Quality Philosophy:** Kept “Unknown” categories visible to highlight upstream data gaps  
 
----
 
-## 👩‍⚕️ Business Value
-- Identifies **patients at high risk of 30-day readmission**  
-- Highlights **critical diagnoses** (circulatory, diabetes)  
-- Enables hospitals to **target interventions** and reduce costs  
-- Surfaces **data quality issues** (Unknown payer codes, specialties, labs) for operational improvement  
-
----
-
-✨ This repo serves as the **master showcase** (docs, diagrams, dashboards).  
-For transformations and orchestration, see linked dbt & Airflow repos.

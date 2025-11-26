@@ -72,37 +72,7 @@ Dashboard breakdowns show:
 * Comparison across **gender and race**
 * Encounter volume by **admission type** (Emergency, Elective, Urgent, and others)
 
----
 
-## 📊 Predictive Modeling Summary
-
-Beyond analytics, the project includes machine learning models trained on the engineered dataset.
-
-Highlights:
-
-* Initial models (Logistic Regression, Random Forest) performed modestly with AUC ~0.55
-* Enriched features improved Logistic Regression to AUC ~0.67
-* **Top-performing model:** XGBoost, with feature reduction, class weighting, and hyperparameter tuning
-* Achieved **ROC-AUC ~0.687**, with a focus on recall for healthcare relevance
-* Explainability tools (SHAP, EBM) identified drivers such as age, discharge status, diagnoses, and medication counts
-
----
-
-## 🚀 Results
-
-* **Data ingestion:** Processed ~102K encounters into Snowflake
-* **Modeling:** Developed a star schema (`fact_visits`, `dim_patients`, `dim_diagnosis`, `dim_admission`)
-* **dbt:** Produced 10+ models with documentation and 40+ tests
-* **Orchestration:** Automated daily updates through Airflow
-* **Machine Learning:** XGBoost achieved the strongest balance of interpretability and accuracy
-* **Dashboards:** Delivered executive-level visuals highlighting:
-
-  * Readmission patterns by demographic and clinical factors
-  * LOS differences between readmitted vs non-readmitted patients
-  * Encounter trends over time
-  * Diagnoses most associated with repeated admissions
-
----
 
 
 
